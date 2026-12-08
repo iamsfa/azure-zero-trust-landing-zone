@@ -184,12 +184,16 @@ resource "azurerm_firewall_policy" "hub" {
   name                     = "afwp-hub-${var.location_short}-01"
   resource_group_name      = azurerm_resource_group.hub.name
   location                 = azurerm_resource_group.hub.location
-  sku                      = "Standard"
+  sku                      = "Premium"
   threat_intelligence_mode = "Deny"
   tags                     = var.tags
 
   dns {
     proxy_enabled = true
+  }
+
+  intrusion_detection {
+    mode = "Deny"
   }
 }
 
@@ -244,11 +248,12 @@ resource "azurerm_firewall_policy_rule_collection_group" "baseline" {
 }
 
 resource "azurerm_firewall" "hub" {
+  #checkov:skip=CKV_AZURE_216:Threat intelligence mode is enforced via azurerm_firewall_policy (firewall_policy_id); Azure rejects setting threat_intel_mode directly on policy-managed firewalls.
   name                = "afw-hub-${var.location_short}-01"
   location            = azurerm_resource_group.hub.location
   resource_group_name = azurerm_resource_group.hub.name
   sku_name            = "AZFW_VNet"
-  sku_tier            = "Standard"
+  sku_tier            = "Premium"
   firewall_policy_id  = azurerm_firewall_policy.hub.id
   tags                = var.tags
 
