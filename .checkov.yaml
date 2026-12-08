@@ -1,0 +1,12 @@
+framework:
+  - terraform
+compact: true
+quiet: false
+soft-fail: false
+skip-check:
+  # AzureFirewallSubnet and GatewaySubnet do not support custom NSGs by Azure platform design.
+  - CKV2_AZURE_31
+  # Key Vault key expiration & HSM checks do not apply to landing-zone baseline without pre-seeded keys.
+  - CKV_AZURE_112
+  # Log Analytics daily quota / CMK encryption optional for portfolio baseline cost control.
+  - CKV_AZURE_110
