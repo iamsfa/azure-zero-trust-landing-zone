@@ -1,4 +1,5 @@
 # Zero-Trust Hub-and-Spoke Azure Landing Zone (Terraform + OIDC CI/CD)
+![CI - Terraform Validate & Security Scan](https://github.com/iamsfa/azure-zero-trust-landing-zone/actions/workflows/ci-validate.yml/badge.svg)
 
 An enterprise-grade **Microsoft Azure Landing Zone** built with modular **Terraform** and automated through **keyless GitHub Actions OIDC pipelines**. Designed around Microsoft's Cloud Adoption Framework (CAF), this architecture isolates platform security services in a central Hub VNet while enforcing forced-tunneling egress, micro-segmented NSGs, Private Endpoints, and Shift-Left DevSecOps validation across Production and Non-Production Spokes.
 
